@@ -69,6 +69,13 @@
         As an <strong>agentic developer</strong> running optimization experiments (different prompts, markdown structures, reasoning modes, sub-agent policies, tool formatting, harness logic, etc.), accurate measurement of token and context usage is essential. You need trustworthy numbers to tune for cost, latency, and efficiency the same way you tune for output quality.
       </p>
       <p class="text-sm text-zinc-400 mt-3">
+        Security scanning in CI is powered by <a href="https://snyk.io/" class="text-white underline">Snyk</a>, which is free for open source projects. Thank you to Snyk for supporting the OSS community.
+      </p>
+      <p class="text-sm text-zinc-400 mt-2">
+        Protected operations run under the <code>build-server</code> GitHub Environment (secrets + optional approvals/restrictions).
+      </p>
+      </p>
+      <p class="text-sm text-zinc-400 mt-3">
         <code>grok-usage</code> was built to solve exactly this: correct <strong>peak context</strong> + <strong>growth</strong> per logical session, plus agentic-specific signals (per-subagent awareness, high-context flags, rough costs based on real peaks). It aims to overdeliver for Grok power users rather than just match the baseline other tools provide.
       </p>
     </div>
@@ -131,7 +138,8 @@ cp target/release/grok-usage ~/.local/bin/</code></pre>
           <p class="text-sm text-zinc-400">
             Binaries for macOS, Linux and Windows are built automatically via GitHub Actions whenever you push a version tag (e.g. <code>v0.2.0</code>) and are attached to 
             <a href="https://github.com/simnova/grok-usage/releases" class="text-white underline">Releases</a>.
-            The full build configuration lives in the source at <code>.github/workflows/release.yml</code> (and CI checks in <code>ci.yml</code>), so everything is transparent and reproducible from source.
+            The full build + security scanning configuration lives in the source at <code>.github/workflows/release.yml</code> and <code>ci.yml</code> (including Snyk scans), so everything is transparent and reproducible from source.
+            Sensitive operations use the protected <code>build-server</code> GitHub Environment for extra controls (reviewers, branch restrictions, etc.). PRs run without it.
           </p>
         </div>
       </div>

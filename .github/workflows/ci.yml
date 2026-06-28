@@ -27,3 +27,26 @@ jobs:
 
       - name: Test
         run: cargo test
+
+  security:
+    name: Snyk Security Scan
+    runs-on: ubuntu-latest
+    # Only apply the protected "build-server" environment (and its secrets)
+    # on direct pushes to main. This keeps PRs (including forks) running
+    # without requiring the environment, while still getting Snyk scanning.
+    # The build-server environment can have required reviewers, branch
+    # restrictions, etc. configured in repo settings.
+    environment: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'build-server' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Snyk security scanning for dependencies and vulnerabilities.
+      # Snyk is free for open source projects. We are grateful for their support.
+      # SNYK_TOKEN (when available) comes from the build-server environment secret.
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions@master
+        continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high

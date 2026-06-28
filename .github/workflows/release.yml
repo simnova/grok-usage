@@ -12,6 +12,11 @@ permissions:
 
 jobs:
   build:
+    # Protected build environment (see ci.yml for details).
+    # Provides controlled access to secrets and can enforce approvals /
+    # branch restrictions via repo settings.
+    environment: build-server
+
     strategy:
       fail-fast: false
       matrix:
