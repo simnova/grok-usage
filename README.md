@@ -6,7 +6,7 @@ Designed to help **agentic developers** get accurate, actionable data for optimi
 
 **Credit and relation to ccusage**
 
-This tool was directly inspired by the excellent [ccusage](https://github.com/ccusage/ccusage) project and its Grok adapter. We reuse the same high-level ideas around reports, JSON output, date filtering, and a pleasant CLI experience.
+This tool draws strong inspiration from the excellent [ccusage](https://github.com/ccusage/ccusage) project. We reuse many of the same high-level ideas around reports, JSON output, date filtering, and CLI experience.
 
 However, Grok Build currently works differently from the competition, which creates unique challenges:
 
@@ -36,7 +36,9 @@ In short: it gives you accurate, usable data to actually optimize Grok Build + y
 
 ## Credit to ccusage and relation to the competition
 
-This project was directly inspired by the excellent [ccusage](https://github.com/ccusage/ccusage) tool and its Grok adapter. We reuse many of the same high-level ideas (reports, JSON, filtering, pleasant CLI) and are grateful for that foundation.
+This project draws strong inspiration from the excellent [ccusage](https://github.com/ccusage/ccusage) tool (the overall reporting model, CLI patterns, JSON output, etc.). We are grateful for that foundation.
+
+**Important clarification:** As of now, ccusage has not yet implemented the Grok adapter. The work here was developed to provide proper support for Grok Build sessions, and we plan to contribute the adapter/approach back to ccusage as a PR.
 
 **Important note:** Grok Build currently works differently from the competition, which is why this tool exists and takes a different approach.
 

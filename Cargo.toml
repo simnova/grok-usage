@@ -1,0 +1,24 @@
+[package]
+name = "grok-usage"
+version = "0.1.0"
+edition = "2021"
+authors = ["Grok Usage Tool"]
+description = "Grok-tailored usage and context reporting tool - a focused, accurate tool for xAI Grok Build sessions (inspired by ccusage; Grok adapter work intended for upstream PR)"
+license = "MIT"
+repository = "https://github.com/example/grok-usage"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1.0"
+walkdir = "2.5"
+comfy-table = "7.1"
+regex = "1.10"
+dirs = "5.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
