@@ -89,7 +89,7 @@ These are the numbers that let you run real optimization experiments instead of 
 
 ```bash
 # One-liner (recommended)
-curl -fsSL https://raw.githubusercontent.com/YOURNAME/grok-usage/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/simnova/grok-usage/main/install.sh | bash
 ```
 
 Or manually:
@@ -113,6 +113,17 @@ Test:
 ```bash
 grok-usage --help
 ```
+
+## Prebuilt Binaries
+
+Binaries for macOS (Intel + Apple Silicon), Linux, and Windows are automatically built and attached to [GitHub Releases](https://github.com/simnova/grok-usage/releases) whenever a new version tag is created.
+
+See the GitHub Actions workflows in `.github/workflows/` for the exact build process (visible from source).
+
+## CI and Release Process
+
+- On every push and PR to `main`: the project is built and tested on Ubuntu, macOS, and Windows (see `.github/workflows/ci.yml`).
+- On new version tags (e.g. `git tag v0.2.0 && git push --tags`): full multi-platform release binaries are produced and uploaded (see `.github/workflows/release.yml`).
 
 ## Core Usage
 
