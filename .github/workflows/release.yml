@@ -1,0 +1,81 @@
+name: Build and Release Binaries
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux x86_64
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+            strip: true
+          # macOS x86_64
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            archive: tar.gz
+          # macOS ARM (Apple Silicon)
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            archive: tar.gz
+          # Windows x86_64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: zip
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Prepare binary
+        shell: bash
+        run: |
+          set -e
+          cd target/${{ matrix.target }}/release
+          BINARY="grok-usage"
+          if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
+            BINARY="grok-usage.exe"
+          fi
+          if [[ "${{ matrix.strip || 'false' }}" == "true" ]]; then
+            strip "$BINARY" || true
+          fi
+
+          cd ../../..
+          mkdir -p dist
+          if [[ "${{ matrix.archive }}" == "tar.gz" ]]; then
+            tar -czvf dist/grok-usage-${{ matrix.target }}.tar.gz -C target/${{ matrix.target }}/release "$BINARY"
+          else
+            7z a dist/grok-usage-${{ matrix.target }}.zip target/${{ matrix.target }}/release/"$BINARY"
+          fi
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grok-usage-${{ matrix.target }}
+          path: dist/*
+
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
