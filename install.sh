@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO_SLUG="YOURNAME/grok-usage"   # <--- CHANGE THIS after you publish (e.g. "patrick/grok-usage")
+REPO_SLUG="simnova/grok-usage"   # Published at https://github.com/simnova/grok-usage
 INSTALL_DIR="${HOME}/.local/bin"
 BINARY_NAME="grok-usage"
 

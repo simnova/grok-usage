@@ -129,9 +129,9 @@ cp target/release/grok-usage ~/.local/bin/</code></pre>
         <div>
           <div class="font-medium mb-2 text-emerald-400">Prebuilt binaries</div>
           <p class="text-sm text-zinc-400">
-            Binaries are built automatically via GitHub Actions on every new version tag and attached to 
+            Binaries for macOS, Linux and Windows are built automatically via GitHub Actions whenever you push a version tag (e.g. <code>v0.2.0</code>) and are attached to 
             <a href="https://github.com/simnova/grok-usage/releases" class="text-white underline">Releases</a>.
-            The build configuration is fully visible in <code>.github/workflows/</code> in the source.
+            The full build configuration lives in the source at <code>.github/workflows/release.yml</code> (and CI checks in <code>ci.yml</code>), so everything is transparent and reproducible from source.
           </p>
         </div>
       </div>

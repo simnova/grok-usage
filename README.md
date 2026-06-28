@@ -116,9 +116,9 @@ grok-usage --help
 
 ## Prebuilt Binaries
 
-Binaries for macOS (Intel + Apple Silicon), Linux, and Windows are automatically built and attached to [GitHub Releases](https://github.com/simnova/grok-usage/releases) whenever a new version tag is created.
+Binaries for macOS (Intel + Apple Silicon), Linux, and Windows are automatically built and attached to [GitHub Releases](https://github.com/simnova/grok-usage/releases) whenever a new version tag (e.g. `v0.2.0`) is pushed.
 
-See the GitHub Actions workflows in `.github/workflows/` for the exact build process (visible from source).
+The entire build process is defined in the repository source under `.github/workflows/release.yml` (and basic CI verification in `ci.yml`), so you can always see exactly how the binaries are produced from source.
 
 ## CI and Release Process
 
