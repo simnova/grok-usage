@@ -1,5 +1,7 @@
 # grok-usage
 
+[![Snyk Security](https://snyk.io/test/github/simnova/grok-usage/badge.svg)](https://snyk.io/test/github/simnova/grok-usage)
+
 A **Grok-first**, portable, high-performance terminal tool + skill for analyzing xAI Grok Build token and context usage.
 
 Designed to help **agentic developers** get accurate, actionable data for optimizing Grok Build itself, agentic harnesses (sub-agents, tools, resume patterns), instructions/prompts, and source code.
@@ -122,8 +124,10 @@ The entire build process is defined in the repository source under `.github/work
 
 ## CI and Release Process
 
-- On every push and PR to `main`: the project is built and tested on Ubuntu, macOS, and Windows (see `.github/workflows/ci.yml`).
+- On every push and PR to `main`: the project is built and tested on Ubuntu, macOS, and Windows. Dependency vulnerability scanning is performed with Snyk (see `.github/workflows/ci.yml`).
 - On new version tags (e.g. `git tag v0.2.0 && git push --tags`): full multi-platform release binaries are produced and uploaded (see `.github/workflows/release.yml`).
+
+Sensitive operations (Snyk token access and release builds) run under the protected `build-server` GitHub Environment. This allows additional controls such as required reviewers or branch restrictions (configured in repo settings). On PRs the environment is not used so scans still run for forks.
 
 ## Core Usage
 
@@ -221,3 +225,13 @@ cargo build --release
 - Purpose-built to help people get the best possible results out of Grok Build + complex agent harnesses.
 
 Built with ❤️ for developers who treat prompt engineering, harness design, and context management as first-class engineering problems.
+
+## Credit to Snyk
+
+This project uses [Snyk](https://snyk.io/) for automated dependency and vulnerability scanning as part of CI. Snyk is free for open source projects, and we are grateful for the support they provide to the OSS community.
+
+Security scanning is configured in `.github/workflows/ci.yml` (and protected via the `build-server` GitHub Environment for secrets and controls). The Snyk badge above reflects the current status of the `main` branch.
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

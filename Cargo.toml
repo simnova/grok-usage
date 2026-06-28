@@ -2,10 +2,11 @@
 name = "grok-usage"
 version = "0.1.0"
 edition = "2021"
-authors = ["Grok Usage Tool"]
+authors = ["Patrick Gidich"]
 description = "Grok-tailored usage and context reporting tool - a focused, accurate tool for xAI Grok Build sessions (inspired by ccusage; Grok adapter work intended for upstream PR)"
 license = "MIT"
-repository = "https://github.com/example/grok-usage"
+repository = "https://github.com/simnova/grok-usage"
+license-file = "LICENSE"
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
