@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>grok-usage — Accurate token & context analytics for Grok Build</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    <!-- Hero -->
+    <div class="flex items-center gap-3 mb-8">
+      <div class="text-4xl">🧠</div>
+      <div>
+        <h1 class="text-4xl font-semibold tracking-tight">grok-usage</h1>
+        <p class="text-zinc-400">Accurate, Grok-native context & token analytics for agentic development.</p>
+      </div>
+    </div>
+
+    <div class="max-w-2xl">
+      <p class="text-xl text-zinc-300 mb-8">
+        Grok Build's local logs only give cumulative context snapshots. 
+        Most tools produce misleading numbers. <span class="font-medium text-white">grok-usage</span> gives you the right metrics:
+        <span class="font-medium">peak context</span> and <span class="font-medium">growth</span> per logical session.
+      </p>
+    </div>
+
+    <div class="flex gap-4 mb-12">
+      <a href="https://github.com/simnova/grok-usage" 
+         class="inline-flex items-center rounded-lg bg-white px-4 py-2 text-sm font-medium text-black hover:bg-zinc-200">
+        View on GitHub
+      </a>
+      <a href="#install" 
+         class="inline-flex items-center rounded-lg border border-white/20 px-4 py-2 text-sm font-medium hover:bg-white/5">
+        Get started
+      </a>
+    </div>
+
+    <!-- Credit & Differentiation -->
+    <div class="mb-16 bg-zinc-900 border border-white/10 rounded-2xl p-8">
+      <h2 class="text-xl font-semibold mb-4">Credit &amp; How This Is Different</h2>
+      <p class="text-sm text-zinc-400 mb-4">
+        This project was directly inspired by the excellent <a href="https://github.com/ccusage/ccusage" class="text-white underline">ccusage</a> tool and its Grok adapter. We reuse the same high-level reporting ideas.
+      </p>
+      <p class="text-sm text-zinc-300 mb-3">
+        <strong>Important:</strong> Grok Build currently works differently from the competition.
+      </p>
+      <p class="text-sm text-zinc-400 mb-4">
+        Other major platforms (OpenAI, Anthropic, etc.) expose standard per-turn usage:
+      </p>
+      <ul class="text-sm text-zinc-400 list-disc list-inside mb-4 space-y-1">
+        <li><code>prompt_tokens</code> / <code>input_tokens</code></li>
+        <li><code>completion_tokens</code> / <code>output_tokens</code></li>
+        <li><code>total_tokens</code></li>
+        <li>Cache details (<code>cached_tokens</code>, <code>cache_read_input_tokens</code>, etc.)</li>
+        <li>Sometimes reasoning tokens or modality breakdowns</li>
+      </ul>
+      <p class="text-sm text-zinc-400 mb-4">
+        Grok Build (the local CLI) primarily only emits <strong>cumulative</strong> <code>_meta.totalTokens</code> snapshots for native grok-build paths. There are no clean per-turn input/output/cached/total numbers today.
+      </p>
+      <p class="text-sm text-zinc-300">
+        As an <strong>agentic developer</strong> running optimization experiments (different prompts, markdown structures, reasoning modes, sub-agent policies, tool formatting, harness logic, etc.), accurate measurement of token and context usage is essential. You need trustworthy numbers to tune for cost, latency, and efficiency the same way you tune for output quality.
+      </p>
+      <p class="text-sm text-zinc-400 mt-3">
+        <code>grok-usage</code> was built to solve exactly this: correct <strong>peak context</strong> + <strong>growth</strong> per logical session, plus agentic-specific signals (per-subagent awareness, high-context flags, rough costs based on real peaks). It aims to overdeliver for Grok power users rather than just match the baseline other tools provide.
+      </p>
+    </div>
+
+    <!-- Why it matters -->
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+      <div>
+        <h2 class="text-lg font-semibold mb-3">For agentic developers</h2>
+        <p class="text-zinc-400 text-sm">
+          When you run experiments (control vs. different prompts, reasoning modes, sub-agent policies, markdown structures), 
+          you need trustworthy numbers to know what actually improved context efficiency, cost, or loopiness.
+        </p>
+        <ul class="mt-4 text-sm space-y-1 text-zinc-400">
+          <li>• Peak context reached (the expensive part)</li>
+          <li>• Net growth introduced by your changes</li>
+          <li>• Snapshot count (proxy for steps / tool calls)</li>
+          <li>• Rough cost estimates</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-lg font-semibold mb-3">Correct by design</h2>
+        <p class="text-zinc-400 text-sm">
+          Instead of summing every cumulative snapshot (which produces 30M–800M token lies), 
+          we calculate per-session <strong>peak</strong> and <strong>growth</strong> — the metrics that actually drive optimization decisions.
+        </p>
+        <div class="mt-4 text-xs bg-zinc-900 border border-white/10 p-3 rounded">
+          <div class="text-emerald-400">✓ 415k peak (real)</div>
+          <div class="text-red-400 line-through">38 million "input tokens" (wrong)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick demo -->
+    <div class="mb-16">
+      <h2 class="text-xl font-semibold mb-4">Example output</h2>
+      <div class="bg-zinc-900 border border-white/10 rounded-xl p-4 text-sm overflow-auto">
+        <pre><code>Session                           Peak    Growth   Est. Cost
+019ea4a8-6e7c-7f82-8dc7-c          415823  326015   $1.04
+019f0fcc-707f-7bf1-a302-c          293519  250245   $0.73
+019ea83d-86c5-71a2-a8f8-7          141984  117818   $0.36</code></pre>
+      </div>
+      <p class="text-xs text-zinc-500 mt-2">Real data from recent sessions. Clean, comparable, useful.</p>
+    </div>
+
+    <!-- Install -->
+    <div id="install" class="mb-16">
+      <h2 class="text-2xl font-semibold mb-6">Install</h2>
+      
+      <div class="space-y-8">
+        <div>
+          <div class="font-medium mb-2 text-emerald-400">From source (recommended for now)</div>
+          <pre class="bg-zinc-900 p-4 rounded-xl text-sm overflow-auto"><code>git clone https://github.com/YOURNAME/grok-usage.git
+cd grok-usage
+cargo build --release
+cp target/release/grok-usage ~/.local/bin/</code></pre>
+        </div>
+
+        <div>
+          <div class="font-medium mb-2 text-emerald-400">Prebuilt binaries (coming soon)</div>
+          <p class="text-sm text-zinc-400">GitHub Releases will provide binaries for macOS (arm64 + x86), Linux, and Windows.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage for optimization -->
+    <div class="mb-16">
+      <h2 class="text-2xl font-semibold mb-6">Optimize Grok Build + your agentic system</h2>
+      
+      <div class="space-y-6">
+        <div>
+          <div class="font-medium mb-2">1. Run an experiment</div>
+          <p class="text-sm text-zinc-400 mb-3">Control run with your current best prompts/harness. Then a variant.</p>
+          <pre class="bg-zinc-900 p-4 rounded text-xs"><code>export GROK_DATA_DIR=~/.grok/sessions/%2Fpath%2Fto%2Fyour%2Fproject
+
+# After control
+grok-usage session --since 2026-06-20 --json > control.json
+
+# After variant (new prompt structure, reasoning, sub-agent rules...)
+grok-usage session --since 2026-06-21 --json > variant.json</code></pre>
+        </div>
+
+        <div>
+          <div class="font-medium mb-2">2. Get insights</div>
+          <pre class="bg-zinc-900 p-4 rounded text-xs"><code>grok-usage insights --detailed --since 2026-06-20</code></pre>
+          <p class="text-xs text-zinc-500 mt-1">Or load the optimizer skill and let Grok analyze for you.</p>
+        </div>
+
+        <div>
+          <div class="font-medium mb-2">3. Compare</div>
+          <pre class="bg-zinc-900 p-4 rounded text-xs"><code>grok-usage compare --baseline 2026-06-20 --current 2026-06-21</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-16">
+      <h3 class="font-semibold mb-3">Useful extra commands</h3>
+      <ul class="text-sm space-y-1 text-zinc-400 list-disc list-inside">
+        <li><code>grok-usage report --since 2026-06-20 --format md</code> → nice markdown for PRs or notes</li>
+        <li><code>grok-usage session --json</code> → feed into your own scripts or LLM judge</li>
+        <li><code>grok-usage insights --detailed</code> → actionable suggestions out of the box</li>
+      </ul>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 text-sm text-zinc-400">
+      <p class="mb-4">The companion <strong>grok-usage-optimizer</strong> skill turns this data into intelligent suggestions inside Grok itself.</p>
+      <p class="text-xs">See the full README and <code>skills/grok-usage-optimizer.md</code> in the repo for installation and usage patterns.</p>
+    </div>
+
+    <div class="mt-12 text-[10px] text-zinc-500">
+      Built to help people who treat Grok Build + agentic systems as something worth measuring and tuning properly.
+    </div>
+  </div>
+</body>
+</html>
