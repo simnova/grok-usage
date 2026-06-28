@@ -34,13 +34,17 @@ Most tools that simply sum the cumulative values produce wildly inflated and use
 
 In short: it gives you accurate, usable data to actually optimize Grok Build + your agentic system instead of guessing or fighting misleading aggregates.
 
-## Credit to ccusage and relation to the competition
+## Credit to ccusage
 
-This project draws strong inspiration from the excellent [ccusage](https://github.com/ccusage/ccusage) tool (the overall reporting model, CLI patterns, JSON output, etc.). We are grateful for that foundation.
+This project draws strong inspiration from the excellent [ccusage](https://github.com/ccusage/ccusage) tool. We reuse many of the same high-level ideas around reports, JSON output, date filtering, and a pleasant CLI experience. We are grateful for that foundation.
 
-**Important clarification:** As of now, ccusage has not yet implemented the Grok adapter. The work here was developed to provide proper support for Grok Build sessions, and we plan to contribute the adapter/approach back to ccusage as a PR.
+Note that a "Grok adapter" for ccusage would not be a natural fit. ccusage is built around standard per-turn usage data (prompt_tokens / input_tokens, completion_tokens / output_tokens, cached tokens, etc.). Grok Build currently does not emit that kind of data for grok-build sessions — it only provides cumulative totalTokens snapshots. Trying to force Grok data into ccusage's model would require estimating or summing in ways that produce inaccurate results (which is exactly the problem this library was created to avoid). 
 
-**Important note:** Grok Build currently works differently from the competition, which is why this tool exists and takes a different approach.
+This is why a dedicated library makes sense: it works directly with what Grok actually emits, deriving the most meaningful signals possible (peak context and growth per logical session) rather than trying to emulate data that isn't there.
+
+**Grok Build's current data model**
+
+Grok Build currently works differently from the competition.
 
 Other major platforms (OpenAI, Anthropic, etc.) expose standard per-turn usage:
 - `prompt_tokens` / `input_tokens`
@@ -55,17 +59,17 @@ As an **agentic developer**, being able to accurately measure and optimize token
 
 Most existing tools that simply sum the cumulative snapshots produce wildly misleading results (38M–800M+ "input tokens" when the actual peak context in a session was only a few hundred thousand). This is exactly the problem `grok-usage` was built to solve.
 
-**How grok-usage is different and aims to overdeliver**
+**How grok-usage is different (and aims to overdeliver)**
 
-Instead of just matching the status quo, we focus on what actually helps optimize Grok Build + agentic systems:
+This tool does not try to pretend Grok emits the same data as other platforms. Instead, it works *within* the data Grok actually provides (cumulative totalTokens snapshots) and extracts the most useful, accurate signals possible for real agentic work:
 
-- Correct **Peak Context** (highest context window reached in the session) and **Growth** (net new context introduced) per logical session — instead of summed cumulatives.
-- First-class support for agentic patterns (per-directory sub-agent awareness, resume_from flows, high-context warnings).
-- Built-in rough cost estimates based on real peaks + dominant model.
-- An accompanying skill so Grok itself can analyze runs and suggest concrete improvements to prompts, instructions, harness configuration, and source code.
-- Actionable commands (`insights`, `compare`, `report`) designed specifically for control-vs-variant optimization loops.
+- Correct **Peak Context** (highest context window reached) and **Growth** (net new context introduced) per logical session — instead of summing every snapshot.
+- Strong support for agentic patterns (per-directory sub-agent awareness, resume_from flows, high-context detection).
+- Rough but grounded cost estimates based on actual peaks and the model used.
+- An accompanying skill so Grok can help analyze runs and propose improvements to prompts, instructions, harness logic, and code.
+- Actionable commands (`insights`, `compare`, `report`) built specifically for control-vs-variant optimization.
 
-In short: accurate data + agent-friendly interpretation so you can systematically improve your Grok Build usage and agentic harness.
+The goal is not to match other tools on their data model, but to give Grok users *meaningful* numbers they can actually use to optimize.
 
 ## Why This Tool Exists (technical background)
 
